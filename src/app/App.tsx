@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 
 type Theme = "light" | "dark";
-type Lang = "es" | "en";
+export type Lang = "es" | "en";
 
 const TEAL = "#0D6E7A";
 const TEAL_LIGHT = "#3FB8C6"; // para textos/hover sobre fondos oscuros (mejor contraste)
@@ -23,6 +23,10 @@ const CV_FILES: Record<Lang, string> = {
   es: `${BASE}cv/Emilia-Donza-Bidini-CV-ES.pdf`,
   en: `${BASE}cv/Emilia-Donza-Bidini-CV-EN.pdf`,
 };
+const PROFILE_IMG = `${BASE}profile.jpg`;
+const LOGO_IMG = `${BASE}logo-mark.png`;
+export const EMAIL = "emidonza@gmail.com";
+export const LINKEDIN = "https://www.linkedin.com/in/emiliadonzabidini";
 
 /* ─────────────────────────────────────────────────────────────
    REVEAL (respeta prefers-reduced-motion)
@@ -58,10 +62,11 @@ function Reveal({
 /* ─────────────────────────────────────────────────────────────
    CONTENIDO COMPARTIDO (no se traduce)
 ───────────────────────────────────────────────────────────── */
-const skillGroups = [
+export const skillGroups = [
   {
     label: "Business",
     skills: [
+      "Marketing Strategy",
       "B2B Strategy",
       "Go-to-Market",
       "Business Development",
@@ -87,33 +92,30 @@ const skillGroups = [
   {
     label: "Data & Technology",
     skills: [
+      "Data-Driven Marketing",
       "Business Intelligence",
       "Data Analysis",
-      "Power BI",
-      "SQL",
-      "Python",
+      "KPI Tracking",
       "GIS Analytics",
       "Marketing Technology",
-      "AEM",
-      "AI Tools",
+      "Digital Transformation",
+      "Applied AI",
     ],
   },
   {
-    label: "Content & Creative",
+    label: "Brand & Content",
     skills: [
+      "Brand Positioning",
+      "Brand Communication",
       "Content Production",
       "Content Localization",
       "Video Editing",
-      "Adobe Creative Cloud",
-      "Premiere Pro",
-      "Canva",
-      "Figma",
       "Visual Communication",
     ],
   },
 ];
 
-const tools = [
+export const tools = [
   "Salesforce",
   "Salesforce Marketing Cloud",
   "HubSpot",
@@ -145,34 +147,38 @@ const tools = [
   "Bitly",
 ];
 
-const lookingFor = [
+export const expertise = [
   "B2B Marketing",
   "Growth Marketing",
   "Demand Generation",
   "Go-to-Market",
+  "Brand Positioning",
   "Marketing Operations",
   "Revenue Operations",
   "Business Development",
   "Commercial Strategy",
 ];
 
-const heroTags = [
+export const heroTags = [
+  "Marketing Strategy",
+  "Growth Marketing",
   "B2B Marketing",
   "Demand Generation",
   "Go-to-Market",
-  "Marketing Automation",
-  "Data & BI",
+  "Brand Positioning",
+  "Digital Transformation",
+  "Data-Driven Marketing",
 ];
 
 /* ─────────────────────────────────────────────────────────────
    TEXTOS ES / EN
 ───────────────────────────────────────────────────────────── */
-const content = {
+export const content = {
   es: {
     meta: {
       title: "Emilia Donza Bidini · Marketing B2B & Growth",
       description:
-        "Marketing B2B y Growth: Demand Generation, Go-to-Market, expansión internacional y estrategia comercial. Conectando negocio, datos y tecnología.",
+        "Marketing Strategy, Growth y B2B Marketing: Demand Generation, Go-to-Market, Brand Positioning y Data-Driven Marketing para empresas tecnológicas.",
     },
     nav: {
       links: [
@@ -188,20 +194,21 @@ const content = {
       langLabel: "Switch to English",
       langShort: "EN",
       menuLabel: "Abrir o cerrar el menú",
+      navLabel: "Navegación principal",
       skip: "Saltar al contenido",
     },
     hero: {
-      available: "Marketing B2B & Growth",
+      available: "Responsable de Marketing · HiperPBX",
       headlineRest:
         "Conectando estrategia, negocio, datos y tecnología para generar crecimiento.",
-      sub: "Experiencia en Demand Generation, Go-to-Market, Marketing Automation, expansión internacional y estrategia comercial para compañías B2B y tecnológicas.",
+      sub: "Experiencia en Marketing Strategy, Demand Generation, Go-to-Market, Brand Positioning, expansión internacional y estrategia comercial para compañías B2B y tecnológicas.",
       ctaProjects: "Ver proyectos",
       ctaCv: "Ver CV",
       ctaContact: "Escribime",
       stats: [
-        { num: "331%", label: "crecimiento de ventas" },
-        { num: "x3", label: "asistentes a eventos" },
-        { num: "4 → 13", label: "eventos virtuales al año" },
+        { num: "331%", label: "crecimiento de ventas en 2023" },
+        { num: "3×", label: "asistencia promedio a eventos" },
+        { num: "4 → 13", label: "eventos virtuales por año" },
         { num: "288K+", label: "impresiones en LinkedIn" },
       ],
       photoAlt: "Retrato de Emilia Donza Bidini",
@@ -210,9 +217,9 @@ const content = {
       eyebrow: "Sobre mí",
       title: "Estrategia, crecimiento y tecnología aplicados al negocio.",
       p1: "Mi carrera fue evolucionando desde el análisis financiero hacia el desarrollo comercial, el marketing B2B y el crecimiento de negocios tecnológicos. Esa combinación me permite entender un problema desde el negocio, trabajar con datos y convertirlo en una estrategia que se pueda ejecutar.",
-      p2: "Trabajé en Oil & Gas, servicios financieros y tecnología geoespacial, liderando marketing, ventas, expansión internacional, eventos y generación de demanda. Me siento especialmente cómoda en empresas B2B y tecnológicas que necesitan profesionalizar su crecimiento.",
+      p2: "Trabajé en Oil & Gas, servicios financieros, tecnología geoespacial y hoy en comunicaciones empresariales, liderando marketing, ventas, expansión internacional, eventos y generación de demanda. Me siento especialmente cómoda en empresas B2B y tecnológicas que necesitan profesionalizar su crecimiento.",
       location: "Buenos Aires, Argentina",
-      availability: "Disponible para roles remotos e híbridos",
+      availability: "Actualmente: Responsable de Marketing en HiperPBX",
       cards: [
         {
           icon: "01",
@@ -237,12 +244,29 @@ const content = {
       items: [
         {
           num: "01",
+          company: "HiperPBX",
+          role: "Responsable de Marketing",
+          period: "Dic 2026 — Presente",
+          location: "Buenos Aires · Híbrido",
+          description:
+            "Lidero la estrategia de marketing de HiperPBX, compañía tecnológica especializada en comunicaciones empresariales y telefonía IP. Mi rol combina estrategia, desarrollo de negocio y ejecución, con foco en fortalecer el posicionamiento de marca, impulsar el crecimiento comercial y desarrollar nuevas oportunidades de adquisición.\n\nSoy responsable de la planificación estratégica, el roadmap y el presupuesto de marketing; la identidad y el posicionamiento de marca; la generación de demanda y las iniciativas de Go-to-Market; la estrategia digital y la alineación entre Marketing y Comercial para fortalecer el pipeline, con seguimiento de KPIs y decisiones basadas en datos.",
+          tags: [
+            "Marketing Strategy",
+            "Brand Positioning",
+            "Demand Generation",
+            "Go-to-Market",
+            "Sales Alignment",
+            "Data-Driven Marketing",
+          ],
+        },
+        {
+          num: "02",
           company: "Aeroterra · Distribuidor Oficial Esri",
           role: "Marketing & Growth Lead",
-          period: "2025 — Presente",
+          period: "2025 — Nov 2026",
           location: "Buenos Aires, Argentina",
           description:
-          "Lidero marketing B2B, demand generation y Marketing Operations para soluciones GIS de Esri en Argentina y Uruguay. Desarrollo estrategias de posicionamiento, campañas, contenidos, email marketing y eventos conectados con objetivos comerciales, trabajando con CRM, automatización y herramientas de analítica.\n\nEscalé la asistencia promedio a eventos de 300 a 900 personas y aumenté los eventos virtuales de 4 a 13. Gestiono la estrategia de LinkedIn, actualizo páginas de industrias, eventos y landing pages mediante AEM, y adapto y localizo contenidos globales de Esri para los mercados locales siguiendo sus lineamientos de marca.",          
+            "Lideré marketing B2B, demand generation y Marketing Operations para soluciones GIS de Esri en Argentina y Uruguay. Desarrollé estrategias de posicionamiento, campañas, contenidos, email marketing y eventos conectados con objetivos comerciales, trabajando con CRM, automatización y herramientas de analítica.\n\nEscalé la asistencia promedio a eventos de 300 a 900 personas y aumenté los eventos virtuales de 4 a 13. Gestioné la estrategia de LinkedIn, actualicé páginas de industrias, eventos y landing pages mediante AEM, y adapté y localicé contenidos globales de Esri para los mercados locales siguiendo sus lineamientos de marca.",
           tags: [
             "B2B Marketing",
             "Demand Generation",
@@ -254,13 +278,13 @@ const content = {
           ],
         },
         {
-          num: "02",
+          num: "03",
           company: "Desitec",
           role: "Marketing & Commercial Strategy",
           period: "2021 — 2025",
           location: "Buenos Aires, Argentina",
           description:
-            "Lideré la estrategia comercial y de marketing de una empresa B2B de Oil & Gas, integrando posicionamiento, generación de demanda, ventas y expansión internacional. Gestioné licitaciones y oportunidades comerciales para clientes corporativos como Techint, YPF, PAE, Pampa Energía, AESA, Cliba, Roemmers, Banco Galicia, Citi, Claro, Movistar y Coca-Cola FEMSA.\n\n. Impulsé un crecimiento de ventas del 331% en 2023 y 129% en 2024, acompañando la evolución de la facturación de $105M a $455M y luego a $1.045M. Expandí además la presencia internacional con ventas y exportaciones a Chile, Colombia y Uruguay, junto con análisis de oportunidad para Reino Unido. También posicioné a la empresa en telemedición y redacté los cuatro casos de éxito publicados en su web.",
+            "Lideré la estrategia comercial y de marketing de una empresa B2B de Oil & Gas, integrando posicionamiento, generación de demanda, ventas y expansión internacional. Gestioné licitaciones y oportunidades comerciales para clientes corporativos como Techint, YPF, PAE, Pampa Energía, AESA, Cliba, Roemmers, Banco Galicia, Citi, Claro, Movistar y Coca-Cola FEMSA.\n\nImpulsé un crecimiento de ventas del 331% en 2023 y 129% en 2024, acompañando la evolución de la facturación de ARS 105M a ARS 455M y luego a ARS 1.045M (pesos argentinos). Expandí además la presencia internacional con ventas y exportaciones a Chile, Colombia y Uruguay, junto con análisis de oportunidad para Reino Unido. También posicioné a la empresa en telemedición y redacté los cuatro casos de éxito publicados en su web.",
           tags: [
             "Business Development",
             "Go-to-Market",
@@ -270,7 +294,7 @@ const content = {
           ],
         },
         {
-          num: "03",
+          num: "04",
           company: "Finantech SAS",
           role: "Financial Analyst",
           period: "2020 — 2021",
@@ -284,6 +308,7 @@ const content = {
     projects: {
     eyebrow: "Proyectos",
     title: "Casos reales.",
+    labels: { challenge: "Desafío", work: "Qué hice", result: "Resultado" },
     items: [
       {
         num: "01",
@@ -318,7 +343,7 @@ const content = {
         work:
           "Conecté posicionamiento, generación de demanda, desarrollo comercial, licitaciones y expansión de mercados con una mirada orientada a revenue. También posicioné nuevas soluciones y desarrollé casos de éxito comerciales.",
         result:
-          "331% de crecimiento de ventas en 2023 y 129% en 2024, acompañando una evolución de facturación de $105M a $455M y luego a $1.045M.",
+          "331% de crecimiento de ventas en 2023 y 129% en 2024, acompañando una evolución de facturación de ARS 105M a ARS 455M y luego a ARS 1.045M (pesos argentinos).",
         tags: ["Revenue Growth", "Go-to-Market", "B2B", "Commercial Strategy"],
       },
       {
@@ -328,7 +353,7 @@ const content = {
         problem:
           "Fortalecer la presencia digital de una compañía tecnológica B2B y convertir contenido especializado en posicionamiento y alcance de mercado.",
         work:
-          "Gestiono la estrategia de LinkedIn, planificación de contenidos, adaptación de contenidos globales de Esri, comunicación de eventos y actualización de páginas de industrias, productos y eventos mediante AEM.",
+          "Gestioné la estrategia de LinkedIn, la planificación de contenidos, la adaptación de contenidos globales de Esri, la comunicación de eventos y la actualización de páginas de industrias, productos y eventos mediante AEM.",
         result:
           "288K+ impresiones en LinkedIn durante el período analizado, reforzando el alcance y posicionamiento digital de la marca.",
         tags: ["LinkedIn", "Content Strategy", "AEM", "B2B"],
@@ -339,7 +364,7 @@ const content = {
       eyebrow: "Eventos Estratégicos",
       title: "Comunidad, posicionamiento y generación de demanda.",
       intro:
-        "Lidero la planificación, comunicación y ejecución de eventos presenciales y virtuales para la comunidad GIS de Argentina y Uruguay. El foco no es solo organizar eventos: es generar posicionamiento, comunidad, oportunidades comerciales y adopción tecnológica.",
+        "En Aeroterra lideré la planificación, comunicación y ejecución de eventos presenciales y virtuales para la comunidad GIS de Argentina y Uruguay. El foco no era solo organizar eventos: era generar posicionamiento, comunidad, oportunidades comerciales y adopción tecnológica.",
       stats: [
         { value: "300 → 900", label: "asistentes promedio" },
         { value: "4 → 13", label: "eventos virtuales" },
@@ -399,15 +424,15 @@ const content = {
           type: "Máster",
         },
         {
-          title: "Licenciatura en Marketing",
-          institution: "Instituto Universitario River Plate",
-          year: "2021",
-          type: "Grado",
-        },
-        {
           title: "Licenciatura en Administración",
           institution: "Instituto Universitario River Plate",
           year: "2023",
+          type: "Grado",
+        },
+        {
+          title: "Licenciatura en Marketing",
+          institution: "Instituto Universitario River Plate",
+          year: "2021",
           type: "Grado",
         },
         {
@@ -474,14 +499,12 @@ const content = {
     },  
     contact: {
       eyebrow: "Conectemos",
-      title1: "¿Listos para construir",
-      title2: "algo grande?",
-      text: "Explorando selectivamente roles estratégicos en SaaS, tecnología, consultoría y empresas en crecimiento.",
-      lookingFor: "Roles de interés",
-      location:
-        "Buenos Aires, Argentina · Disponible remoto / híbrido / relocalización",
+      title1: "Hablemos de marketing,",
+      title2: "growth y negocio.",
+      text: "Siempre abierta a intercambiar ideas sobre estrategia B2B, generación de demanda y crecimiento en empresas tecnológicas.",
+      lookingFor: "Áreas de especialización",
+      location: "Buenos Aires, Argentina",
       mail: "Enviame un mail",
-      cv: "Descargar CV",
     },
     footer: "Portfolio diseñado y desarrollado por Emilia Donza Bidini",
   },
@@ -490,7 +513,7 @@ const content = {
     meta: {
       title: "Emilia Donza Bidini · B2B Marketing & Growth",
       description:
-        "B2B Marketing and Growth: Demand Generation, Go-to-Market, international expansion and commercial strategy. Connecting business, data and technology.",
+        "Marketing Strategy, Growth and B2B Marketing: Demand Generation, Go-to-Market, Brand Positioning and Data-Driven Marketing for technology companies.",
     },
     nav: {
       links: [
@@ -506,20 +529,21 @@ const content = {
       langLabel: "Cambiar a español",
       langShort: "ES",
       menuLabel: "Open or close menu",
+      navLabel: "Main navigation",
       skip: "Skip to content",
     },
     hero: {
-      available: "Marketing B2B & Growth",
+      available: "Head of Marketing · HiperPBX",
       headlineRest:
         "Connecting strategy, business, data and technology to drive growth.",
-      sub: "Experience in Demand Generation, Go-to-Market, international expansion, events and commercial strategy for B2B companies.",
+      sub: "Experience in Marketing Strategy, Demand Generation, Go-to-Market, Brand Positioning, international expansion and commercial strategy for B2B and technology companies.",
       ctaProjects: "View projects",
       ctaCv: "View CV",
       ctaContact: "Get in touch",
       stats: [
         { num: "331%", label: "sales growth in 2023" },
         { num: "3×", label: "average event attendance" },
-        { num: "4 → 13", label: "virtual events in one year" },
+        { num: "4 → 13", label: "virtual events per year" },
         { num: "288K+", label: "LinkedIn impressions" },
       ],
       photoAlt: "Portrait of Emilia Donza Bidini",
@@ -528,9 +552,9 @@ const content = {
       eyebrow: "About me",
       title: "Strategy, growth and technology applied to business.",
       p1: "My career evolved from financial analysis into business development, B2B marketing and the growth of technology companies. That combination lets me understand a problem from the business side, work with data, and turn it into a strategy that can actually be executed.",
-      p2: "I have worked in Oil & Gas, financial services and geospatial technology, leading marketing, sales, international expansion, events and demand generation. I am especially comfortable in B2B and tech companies that need to professionalize their growth.",
+      p2: "I have worked in Oil & Gas, financial services, geospatial technology and now business communications, leading marketing, sales, international expansion, events and demand generation. I am especially comfortable in B2B and tech companies that need to professionalize their growth.",
       location: "Buenos Aires, Argentina",
-      availability: "Available for remote and hybrid roles",
+      availability: "Currently: Head of Marketing at HiperPBX",
       cards: [
         {
           icon: "01",
@@ -555,22 +579,41 @@ const content = {
       items: [
         {
           num: "01",
-          company: "Aeroterra · Official Esri Distributor",
-          role: "Marketing & Growth Lead",
-          period: "2025 — Present",
-          location: "Buenos Aires, Argentina",
+          company: "HiperPBX",
+          role: "Head of Marketing",
+          period: "Dec 2026 — Present",
+          location: "Buenos Aires · Hybrid",
           description:
-            "I lead B2B marketing and demand generation for Esri GIS solutions in Argentina and Uruguay, building positioning strategies, campaigns, content and events tied to commercial goals.\n\nI grew average event attendance from 300 to 900 people and increased virtual events from 4 to 13. I also run the LinkedIn strategy, continuously update industry pages, event pages and product landing pages through AEM, and adapt and localize Esri content for local markets.",
+            "I lead the marketing strategy at HiperPBX, a technology company specializing in business communications and IP telephony solutions. My role combines strategy, business development and execution, focused on strengthening brand positioning, driving commercial growth and opening new acquisition opportunities.\n\nI own strategic planning, the marketing roadmap and budget; brand identity and positioning; demand generation and Go-to-Market initiatives; digital strategy; and Marketing–Sales alignment to strengthen the pipeline, backed by KPI tracking and data-driven decisions.",
           tags: [
-            "B2B Marketing",
+            "Marketing Strategy",
+            "Brand Positioning",
             "Demand Generation",
-            "Growth",
-            "Event Marketing",
-            "AEM",
+            "Go-to-Market",
+            "Sales Alignment",
+            "Data-Driven Marketing",
           ],
         },
         {
           num: "02",
+          company: "Aeroterra · Official Esri Distributor",
+          role: "Marketing & Growth Lead",
+          period: "2025 — Nov 2026",
+          location: "Buenos Aires, Argentina",
+          description:
+            "Led B2B marketing, demand generation and Marketing Operations for Esri GIS solutions in Argentina and Uruguay, building positioning strategies, campaigns, content, email marketing and events tied to commercial goals, working with CRM, automation and analytics tools.\n\nGrew average event attendance from 300 to 900 people and increased virtual events from 4 to 13. Ran the LinkedIn strategy, updated industry, event and landing pages through AEM, and adapted and localized global Esri content for local markets following its brand guidelines.",
+          tags: [
+            "B2B Marketing",
+            "Demand Generation",
+            "Marketing Automation",
+            "CRM",
+            "Event Marketing",
+            "AEM",
+            "Esri",
+          ],
+        },
+        {
+          num: "03",
           company: "Desitec",
           role: "Marketing & Commercial Strategy",
           period: "2021 — 2025",
@@ -586,7 +629,7 @@ const content = {
           ],
         },
         {
-          num: "03",
+          num: "04",
           company: "Finantech SAS",
           role: "Financial Analyst",
           period: "2020 — 2021",
@@ -600,6 +643,7 @@ const content = {
     projects: {
       eyebrow: "Projects",
       title: "Selected cases.",
+      labels: { challenge: "Challenge", work: "What I did", result: "Result" },
       items: [
         {
           num: "01",
@@ -634,7 +678,7 @@ const content = {
           work:
             "Connected positioning, demand generation, business development, tenders and market expansion through a revenue-focused approach. Also positioned new solutions and developed commercial success stories.",
           result:
-            "Delivered 331% sales growth in 2023 and 129% in 2024, alongside revenue growth from $105M to $455M and then $1.045B.",
+            "Delivered 331% sales growth in 2023 and 129% in 2024, alongside revenue growth from ARS 105M to ARS 455M and then ARS 1.045B (Argentine pesos).",
           tags: ["Revenue Growth", "Go-to-Market", "B2B", "Commercial Strategy"],
         },
         {
@@ -644,7 +688,7 @@ const content = {
           problem:
             "Strengthen the digital presence of a B2B technology company and turn specialized content into market visibility and positioning.",
           work:
-            "Manage LinkedIn strategy, content planning, localization of global Esri content, event communications and ongoing updates to industry, product and event pages through AEM.",
+            "Managed LinkedIn strategy, content planning, localization of global Esri content, event communications and ongoing updates to industry, product and event pages through AEM.",
           result:
             "Generated 288K+ LinkedIn impressions during the period analyzed, strengthening digital reach and brand positioning.",
           tags: ["LinkedIn", "Content Strategy", "AEM", "B2B"],
@@ -655,7 +699,7 @@ const content = {
       eyebrow: "Strategic Events",
       title: "Community, positioning and demand generation.",
       intro:
-        "I lead the planning, communication and execution of in-person and virtual events for the GIS community in Argentina and Uruguay. The goal goes beyond organizing events: it is to build positioning, community, commercial opportunities and technology adoption.",
+        "At Aeroterra I led the planning, communication and execution of in-person and virtual events for the GIS community in Argentina and Uruguay. The goal went beyond organizing events: it was to build positioning, community, commercial opportunities and technology adoption.",
       stats: [
         { value: "300 → 900", label: "average attendees" },
         { value: "4 → 13", label: "virtual events" },
@@ -715,15 +759,15 @@ const content = {
           type: "Master's",
         },
         {
-          title: "Bachelor's in Marketing",
-          institution: "Instituto Universitario River Plate",
-          year: "2021",
-          type: "Degree",
-        },
-        {
           title: "Bachelor's in Business Administration",
           institution: "Instituto Universitario River Plate",
           year: "2023",
+          type: "Degree",
+        },
+        {
+          title: "Bachelor's in Marketing",
+          institution: "Instituto Universitario River Plate",
+          year: "2021",
           type: "Degree",
         },
         {
@@ -790,14 +834,12 @@ const content = {
   },
     contact: {
       eyebrow: "Let's connect",
-      title1: "Ready to build",
-      title2: "something great?",
-      text: "Selectively exploring strategic roles in SaaS, technology, consulting and growing companies.",
-      lookingFor: "Roles of interest",
-      location:
-        "Buenos Aires, Argentina · Open to remote / hybrid / relocation",
+      title1: "Let's talk marketing,",
+      title2: "growth and business.",
+      text: "Always happy to exchange ideas on B2B strategy, demand generation and growth in technology companies.",
+      lookingFor: "Areas of expertise",
+      location: "Buenos Aires, Argentina",
       mail: "Send me an email",
-      cv: "View CV",
     },
     footer: "Portfolio designed and developed by Emilia Donza Bidini",
   },
@@ -806,7 +848,13 @@ const content = {
 /* ─────────────────────────────────────────────────────────────
    APP
 ───────────────────────────────────────────────────────────── */
+const isBrowser = typeof window !== "undefined";
+
+/** URL de cada idioma: español en la raíz, inglés en /en/ */
+export const langPath = (lang: Lang) => (lang === "en" ? `${BASE}en/` : BASE);
+
 function getInitialTheme(): Theme {
+  if (!isBrowser) return "light";
   try {
     const saved = localStorage.getItem("theme") as Theme | null;
     if (saved === "light" || saved === "dark") return saved;
@@ -816,11 +864,20 @@ function getInitialTheme(): Theme {
     : "light";
 }
 
-function getInitialLang(): Lang {
+/**
+ * /en/ siempre es inglés. En la raíz se respeta la preferencia guardada o el
+ * idioma del navegador, salvo para buscadores y crawlers de IA, que siempre
+ * ven la versión en español (la canónica de esa URL).
+ */
+export function getInitialLang(): Lang {
+  if (!isBrowser) return "es";
+  if (/\/en\/?$/.test(window.location.pathname)) return "en";
   try {
     const saved = localStorage.getItem("lang") as Lang | null;
     if (saved === "es" || saved === "en") return saved;
   } catch {}
+  if (/bot|crawl|spider|slurp|google|bing|gpt|claude|perplexity|anthropic/i.test(navigator.userAgent))
+    return "es";
   return navigator.language?.toLowerCase().startsWith("es") ? "es" : "en";
 }
 
@@ -829,9 +886,9 @@ const eyebrow =
 const h2Class =
   "font-display text-3xl md:text-4xl font-bold tracking-tight text-foreground";
 
-export default function App() {
+export default function App({ initialLang }: { initialLang?: Lang } = {}) {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
-  const [lang, setLang] = useState<Lang>(getInitialLang);
+  const [lang, setLang] = useState<Lang>(() => initialLang ?? getInitialLang());
   const [mobileOpen, setMobileOpen] = useState(false);
   const t = content[lang];
 
@@ -848,6 +905,10 @@ export default function App() {
     document
       .querySelector('meta[name="description"]')
       ?.setAttribute("content", t.meta.description);
+    const target = langPath(lang);
+    if (window.location.pathname !== target) {
+      window.history.replaceState(null, "", target + window.location.hash);
+    }
     try {
       localStorage.setItem("lang", lang);
     } catch {}
@@ -881,11 +942,11 @@ export default function App() {
       >
         <nav
           className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between"
-          aria-label="Principal"
+          aria-label={t.nav.navLabel}
         >
           <a href="#" className="flex items-center gap-3 group">
             <img
-              src="https://i.imgur.com/qPkbrKD.png"
+              src={LOGO_IMG}
               alt="Emilia Donza Bidini"
               width={44}
               height={44}
@@ -902,13 +963,18 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-2">
-            <button
-              onClick={toggleLang}
+            <a
+              href={langPath(lang === "es" ? "en" : "es")}
+              hrefLang={lang === "es" ? "en" : "es"}
+              onClick={(e) => {
+                e.preventDefault();
+                toggleLang();
+              }}
               aria-label={t.nav.langLabel}
               className={`${iconBtnClass} text-xs font-semibold tracking-wider border border-white/15`}
             >
               {t.nav.langShort}
-            </button>
+            </a>
             <button
               onClick={toggleTheme}
               aria-label={t.nav.themeLabel}
@@ -990,7 +1056,7 @@ export default function App() {
                   className="lg:hidden mb-6"
                 >
                   <img
-                    src="https://i.imgur.com/pCVOcQ7.png"
+                    src={PROFILE_IMG}
                     alt={t.hero.photoAlt}
                     width={112}
                     height={112}
@@ -1030,7 +1096,7 @@ export default function App() {
                     delay: 0.2,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="font-display text-5xl md:text-7xl lg:text-[60px] font-extrabold tracking-tight leading-none mb-6 text-foreground"
+                  className="font-display text-5xl md:text-6xl font-extrabold tracking-tight leading-none mb-6 text-foreground"
                 >
                   Emilia Donza Bidini
                 </motion.h1>
@@ -1135,11 +1201,11 @@ export default function App() {
                 className="hidden lg:flex justify-center items-center -mt-20"
               >
                 <img
-                  src="https://i.imgur.com/pCVOcQ7.png"
+                  src={PROFILE_IMG}
                   alt={t.hero.photoAlt}
                   width={320}
                   height={400}
-                  fetchPriority="high"
+                  {...{ fetchpriority: "high" }}
                   className="w-full max-w-[320px] aspect-[4/5] rounded-2xl object-cover object-top shadow-xl border border-border/40"
                 />
               </motion.div>
@@ -1299,7 +1365,7 @@ export default function App() {
             <Reveal delay={0.1}>
               <h2 className={`${h2Class} mb-16`}>{t.projects.title}</h2>
             </Reveal>
-            <div className="grid md:grid-cols-3 gap-5">
+            <div className="grid md:grid-cols-2 gap-5">
               {t.projects.items.map((proj, i) => (
                 <Reveal key={proj.num} delay={0.1 * i}>
                   <div className="group border border-border rounded-2xl p-6 hover:border-[#0D6E7A]/40 hover:-translate-y-1 transition-all duration-300 bg-card flex flex-col h-full">
@@ -1317,10 +1383,10 @@ export default function App() {
                     <div className="space-y-5 flex-1">
                       <div>
                         <div
-                          className="text-[10px] font-semibold uppercase tracking-widest mb-1.5"
+                          className="text-[11px] font-semibold uppercase tracking-widest mb-1.5"
                           style={{ color: TEAL }}
                         >
-                          Qué hice
+                          {t.projects.labels.challenge}
                         </div>
                         <p className="text-sm text-muted-foreground leading-relaxed">
                           {proj.problem}
@@ -1329,10 +1395,10 @@ export default function App() {
 
                       <div>
                         <div
-                          className="text-[10px] font-semibold uppercase tracking-widest mb-1.5"
+                          className="text-[11px] font-semibold uppercase tracking-widest mb-1.5"
                           style={{ color: TEAL }}
                         >
-                          Cómo lo hice
+                          {t.projects.labels.work}
                         </div>
                         <p className="text-sm text-muted-foreground leading-relaxed">
                           {proj.work}
@@ -1341,10 +1407,10 @@ export default function App() {
 
                       <div>
                         <div
-                          className="text-[10px] font-semibold uppercase tracking-widest mb-1.5"
+                          className="text-[11px] font-semibold uppercase tracking-widest mb-1.5"
                           style={{ color: TEAL }}
                         >
-                          Resultado
+                          {t.projects.labels.result}
                         </div>
                         <p className="text-sm font-semibold text-foreground leading-relaxed">
                           {proj.result}
@@ -1536,7 +1602,7 @@ export default function App() {
         </section>
 
         {/* ── DIFFERENTIATORS (base) ─────────────────────────── */}
-        <section className="py-32 border-t border-border">
+        <section id="value" className="scroll-mt-16 py-32 border-t border-border">
           <div className="max-w-6xl mx-auto px-6">
             <Reveal>
               <p className={`${eyebrow} mb-3`}>{t.diff.eyebrow}</p>
@@ -1544,7 +1610,7 @@ export default function App() {
             <Reveal delay={0.1}>
               <h2 className={`${h2Class} mb-16`}>{t.diff.title}</h2>
             </Reveal>
-            <div className="grid md:grid-cols-2 gap-5">
+            <div className="grid md:grid-cols-3 gap-5">
               {t.diff.items.map((item, i) => (
                 <Reveal key={item.title} delay={0.08 * i}>
                   <div className="border border-border rounded-2xl p-6 bg-card hover:border-[#0D6E7A]/40 transition-all h-full">
@@ -1607,7 +1673,7 @@ export default function App() {
                   {t.contact.lookingFor}
                 </div>
                 <div className="flex flex-wrap justify-center gap-2">
-                  {lookingFor.map((item) => (
+                  {expertise.map((item) => (
                     <span
                       key={item}
                       className="text-xs px-3 py-1.5 rounded-full"
@@ -1636,7 +1702,7 @@ export default function App() {
             <Reveal delay={0.26}>
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <a
-                  href="mailto:emidonza@gmail.com"
+                  href={`mailto:${EMAIL}`}
                   className="inline-flex items-center gap-2 bg-white text-black text-sm font-semibold px-6 py-3 rounded-full hover:opacity-90 transition-opacity"
                 >
                   <Mail size={14} />
@@ -1656,7 +1722,7 @@ export default function App() {
                   {t.hero.ctaCv}
                 </a>
                 <a
-                  href="https://www.linkedin.com/in/emiliadonzabidini"
+                  href={LINKEDIN}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-sm font-medium px-6 py-3 rounded-full transition-colors hover:bg-white/10"
@@ -1681,10 +1747,10 @@ export default function App() {
           </span>
           <div className="flex flex-col md:flex-row items-center gap-2 md:gap-6 text-sm">
             <a
-              href="mailto:emidonza@gmail.com"
+              href={`mailto:${EMAIL}`}
               className="text-muted-foreground hover:text-foreground transition-colors"
             >
-              emidonza@gmail.com
+              {EMAIL}
             </a>
             <span
               aria-hidden="true"
@@ -1693,7 +1759,7 @@ export default function App() {
               •
             </span>
             <a
-              href="https://www.linkedin.com/in/emiliadonzabidini"
+              href={LINKEDIN}
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted-foreground hover:text-foreground transition-colors"
